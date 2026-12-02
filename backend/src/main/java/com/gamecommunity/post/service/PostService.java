@@ -1,3 +1,4 @@
+
 package com.gamecommunity.post.service;
 
 import com.gamecommunity.common.exception.ResourceErrors;
@@ -17,7 +18,6 @@ import java.time.temporal.ChronoUnit;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-
 @Service
 @Transactional(readOnly = true)
 public class PostService {
@@ -27,7 +27,7 @@ public class PostService {
     private final LikeRepository likes;
     private final MemberService members;
 
-    // 필요한 Repository 및 Service 의존성 주입
+    // 게시글 처리에 필요한 Repository와 Service 의존성 주입
     public PostService(
         PostRepository posts,
         GameRepository games,
@@ -46,7 +46,7 @@ public class PostService {
         PostInput input,
         Principal principal) {
 
-        // 게시글을 작성할 게임 게시판 조회
+        // 게시글을 작성할 게임 게시판 조회 (존재하지 않으면 404 예외 발생)
         Game game = games.findById(gameId)
             .orElseThrow(() -> ResourceErrors.notFound("게임 게시판"));
 
@@ -59,7 +59,7 @@ public class PostService {
             input.body()
         );
 
-        // 게시글을 데이터베이스에 저장하고 응답 객체 반환
+        // 게시글을 데이터베이스에 저장하고 응답 DTO로 변환
         return PostView.from(posts.save(post), false);
     }
 
@@ -69,7 +69,7 @@ public class PostService {
         // 현재 시점으로부터 7일 전 시간 계산
         Instant since = Instant.now().minus(7, ChronoUnit.DAYS);
 
-        // 인기 게시글 조회 후 페이지 형태로 반환
+        // 조회 기간과 페이지 정보를 전달하여 인기 게시글 조회
         return PostPage.from(
             posts.popular(since, PostPage.request(page))
         );
@@ -90,11 +90,11 @@ public class PostService {
     // 게시글 상세 조회
     public PostView detail(long id, Principal principal) {
 
-        // 게시글 ID를 이용하여 게시글 조회
+        // 게시글 ID를 이용하여 게시글 조회 (존재하지 않으면 404 예외 발생)
         GamePost post = posts.readPost(id)
             .orElseThrow(() -> ResourceErrors.notFound("게시글"));
 
-        // 게시글 정보와 현재 사용자의 좋아요 여부 반환
+        // 게시글 정보와 현재 사용자의 좋아요 여부를 함께 반환
         return PostView.from(post, likedBy(id, principal));
     }
 
@@ -102,8 +102,7 @@ public class PostService {
     @Transactional
     public void recordView(long id) {
 
-        // 게시글이 존재하면 조회수 1 증가
-        // 게시글이 존재하지 않으면 예외 발생
+        // 게시글이 존재하면 조회수를 1 증가시키고, 존재하지 않으면 예외 발생
         if (posts.incrementViews(id) == 0) {
             throw ResourceErrors.notFound("게시글");
         }
@@ -116,7 +115,7 @@ public class PostService {
         PostInput input,
         Principal principal) {
 
-        // 수정할 게시글 조회 및 잠금
+        // 수정할 게시글 조회 및 동시 수정 방지를 위한 잠금 처리
         GamePost post = posts.lockExisting(id);
 
         // 게시글 작성자와 현재 사용자를 비교하여 수정 권한 확인
@@ -125,14 +124,14 @@ public class PostService {
             members.currentUser(principal)
         );
 
-        // 게시글의 카테고리, 제목, 내용 수정
+        // 권한 확인 후 게시글의 카테고리, 제목, 내용 수정
         post.edit(
             input.category(),
             input.title(),
             input.body()
         );
 
-        // 수정된 게시글 정보 반환
+        // 수정된 게시글 정보와 현재 사용자의 좋아요 여부 반환
         return PostView.from(post, likedBy(id, principal));
     }
 
@@ -140,21 +139,22 @@ public class PostService {
     @Transactional
     public void remove(long id, Principal principal) {
 
-        // 삭제할 게시글 조회 및 잠금
+        // 삭제할 게시글 조회 및 동시 수정 방지를 위한 잠금 처리
         GamePost post = posts.lockExisting(id);
 
-        // 작성자 또는 삭제 권한이 있는 사용자인지 확인
+        // 게시글 작성자 또는 삭제 권한이 있는 사용자인지 확인
         ContentPermissions.requireDeletePermission(
             post.getAuthor(),
             members.currentUser(principal)
         );
 
-        // 게시글 삭제
+        // 권한 확인이 완료된 게시글 삭제
         posts.delete(post);
     }
 
     // 현재 사용자의 게시글 좋아요 여부 확인
     private boolean likedBy(long id, Principal principal) {
+        // 로그인한 사용자만 좋아요 여부 확인
         return principal != null
             && likes.existsByPost_IdAndUser_Email(
             id,
@@ -162,4 +162,3 @@ public class PostService {
         );
     }
 }
-

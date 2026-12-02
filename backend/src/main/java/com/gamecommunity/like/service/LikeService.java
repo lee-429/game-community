@@ -40,11 +40,13 @@ public class LikeService {
 
         // 좋아요 등록 요청이고 기존 좋아요가 없는 경우
         if (desired && like.isEmpty()) {
+            // 좋아요 정보 저장 및 게시글의 좋아요 수 증가
             likes.save(new PostLike(post, user));
             post.recordLike();
 
             // 좋아요 취소 요청이고 기존 좋아요가 있는 경우
         } else if (!desired && like.isPresent()) {
+            // 좋아요 정보 삭제 및 게시글의 좋아요 수 감소
             likes.delete(like.get());
             post.withdrawLike();
         }
