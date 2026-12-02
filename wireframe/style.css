@@ -1,0 +1,1229 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f5f3;
+    color: #222;
+}
+
+/* 상단 네비게이션 */
+.header {
+    height: 85px;
+    background: #dfe3df;
+    border-bottom: 1px solid #bfc5bf;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    gap: 55px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav a,
+.auth a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.nav a.active {
+    border-bottom: 3px solid #555;
+    padding-bottom: 10px;
+}
+
+.auth {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.signup {
+    border: 1px solid #777;
+    padding: 10px 15px;
+}
+
+/* 메인 콘텐츠 */
+.container {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+/* 메인 배너 */
+.hero {
+    min-height: 330px;
+    background: #d9ded9;
+    border: 1px solid #aeb7ae;
+    border-radius: 12px;
+    padding: 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label {
+    font-weight: bold;
+    color: #555;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin: 18px 0;
+}
+
+.hero p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.button {
+    display: inline-block;
+    background: #aeb8ae;
+    padding: 13px 22px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.hero-image {
+    width: 300px;
+    height: 220px;
+    border: 2px dashed #929c92;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+}
+
+/* 섹션 */
+.section {
+    margin-top: 45px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 27px;
+}
+
+/* 게임 목록 */
+.game-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.placeholder {
+    height: 130px;
+    border: 1px dashed #aeb7ae;
+    background: #e8ebe7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 인기 게시글 */
+.post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.post-item {
+    padding: 20px;
+    background: #e8ebe7;
+    border: 1px solid #c5ccc5;
+}
+
+/* 푸터 */
+.footer {
+    min-height: 90px;
+    border-top: 1px solid #c5ccc5;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 100px;
+}
+
+@media (max-width: 700px) {
+    .header {
+        gap: 15px;
+        padding: 0 15px;
+    }
+
+    .nav {
+        gap: 10px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero-image {
+        display: none;
+    }
+
+    .game-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* 게임 목록 및 게임별 게시판 */
+
+.board-section {
+    margin: 50px 0 65px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-label {
+    display: block;
+    color: #888;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.section-heading h2,
+.game-board-header h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.section-heading p,
+.game-board-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+.board-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.board-tile {
+    min-height: 150px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #222;
+    border: 1px solid #ddd;
+    background: #f2f2f2;
+}
+
+.board-tile.rift {
+    background: #e8e9ed;
+}
+
+.board-tile.strike {
+    background: #eeeeee;
+}
+
+.board-tile.maple {
+    background: #f1eae5;
+}
+
+.board-mark {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.board-label {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.board-arrow {
+    align-self: flex-end;
+    font-size: 20px;
+}
+
+.game-board {
+    margin-bottom: 70px;
+}
+
+.game-board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.board-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 18px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.category-tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.category-tabs button,
+.pagination button,
+.board-search button {
+    padding: 9px 15px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+}
+
+.category-tabs button.active,
+.pagination button.active {
+    background: #333;
+    color: white;
+    border-color: #333;
+}
+
+.board-search {
+    display: flex;
+    gap: 7px;
+}
+
+.board-search input {
+    width: 190px;
+    padding: 9px;
+    border: 1px solid #ddd;
+}
+
+.post-list {
+    margin-top: 10px;
+}
+
+.post-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 23px 10px;
+    border-bottom: 1px solid #eee;
+    text-decoration: none;
+    color: #222;
+}
+
+.post-main {
+    min-width: 0;
+}
+
+.post-main h3 {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #888;
+    font-size: 12px;
+}
+
+.category-tag {
+    padding: 4px 8px;
+    background: #eee;
+    color: #444;
+}
+
+.byline {
+    color: #999;
+    font-size: 12px;
+}
+
+.byline span {
+    margin: 0 5px;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    color: #888;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin: 35px 0;
+}
+
+@media (max-width: 700px) {
+    .board-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-board-header {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .post-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .board-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .board-search {
+        width: 100%;
+    }
+
+    .board-search input {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+
+/* 게시글 작성 및 수정 */
+
+.post-write-page {
+    padding-top: 30px;
+    padding-bottom: 70px;
+}
+
+.write-section {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ddd;
+}
+
+.write-heading {
+    padding: 30px 35px;
+    border-bottom: 1px solid #eee;
+}
+
+.write-heading h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.write-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+.post-form {
+    padding: 35px;
+}
+
+.write-group {
+    margin-bottom: 25px;
+}
+
+.write-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.write-group input,
+.write-group select {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #ccc;
+    background: #fff;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.editor-toolbar {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    background: #f5f5f5;
+}
+
+.editor-toolbar button {
+    min-width: 35px;
+    height: 32px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+}
+
+.write-group textarea {
+    width: 100%;
+    min-height: 280px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    font-size: 14px;
+    line-height: 1.7;
+    box-sizing: border-box;
+}
+
+.image-upload {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: 1px dashed #bbb;
+    background: #fafafa;
+    color: #777;
+}
+
+.upload-icon {
+    font-size: 30px;
+}
+
+.image-upload strong {
+    font-size: 14px;
+}
+
+.image-upload p {
+    font-size: 12px;
+    color: #999;
+}
+
+.write-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 25px;
+    border-top: 1px solid #eee;
+}
+
+.write-actions .button {
+    min-width: 110px;
+    height: 45px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .write-heading,
+    .post-form {
+        padding: 25px 20px;
+    }
+
+    .write-actions {
+        flex-direction: column-reverse;
+    }
+
+    .write-actions .button {
+        width: 100%;
+    }
+}
+
+
+/* 댓글 및 좋아요 화면 */
+.comment-page {
+    max-width: 900px;
+    padding-top: 55px;
+    padding-bottom: 80px;
+}
+
+.page-heading {
+    margin-bottom: 35px;
+}
+
+.page-heading > span {
+    color: #777;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.page-heading h1 {
+    margin: 10px 0;
+    font-size: 32px;
+}
+
+.page-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* 게시글 요약 */
+.comment-post {
+    padding: 25px;
+    background: #f7f7f7;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+.comment-post-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #777;
+    font-size: 13px;
+}
+
+.category-tag {
+    padding: 5px 9px;
+    background: #e9edda;
+    color: #657b37;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.comment-post h2 {
+    margin: 18px 0;
+    font-size: 21px;
+}
+
+.comment-post-info {
+    display: flex;
+    gap: 15px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* 좋아요 */
+.like-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 0 40px;
+    padding: 22px 25px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+.like-section strong {
+    font-size: 15px;
+}
+
+.like-section p {
+    margin: 7px 0 0;
+    color: #888;
+    font-size: 13px;
+}
+
+.like-button {
+    padding: 11px 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    color: #e05b65;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.like-button span {
+    margin-left: 5px;
+}
+
+/* 댓글 영역 */
+.comment-section {
+    margin-top: 35px;
+}
+
+.comment-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.comment-heading h2 {
+    font-size: 22px;
+}
+
+.comment-heading span {
+    color: #888;
+    font-size: 14px;
+}
+
+/* 댓글 작성 */
+.comment-write {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 18px;
+    background: #f7f7f7;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+.comment-write textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    resize: vertical;
+    font: inherit;
+}
+
+.comment-write button {
+    padding: 9px 18px;
+    background: #222;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* 댓글 목록 */
+.comment-list {
+    margin-top: 20px;
+}
+
+.comment-item {
+    padding: 22px 5px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.comment-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.comment-info strong {
+    font-size: 14px;
+}
+
+.comment-info span {
+    color: #999;
+    font-size: 12px;
+}
+
+.comment-item p {
+    margin: 15px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.comment-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.comment-actions button {
+    padding: 0;
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.comment-actions button:hover {
+    color: #222;
+}
+
+/* 게시글 돌아가기 */
+.comment-back {
+    margin-top: 30px;
+}
+
+.comment-back a {
+    color: #666;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+
+/* 마이페이지 */
+.mypage {
+    max-width: 1000px;
+    padding-top: 55px;
+    padding-bottom: 80px;
+}
+
+.mypage-heading {
+    margin-bottom: 35px;
+}
+
+.mypage-heading > span {
+    color: #777;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.mypage-heading h1 {
+    margin: 10px 0;
+    font-size: 32px;
+}
+
+.mypage-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* 프로필 */
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 30px;
+    background: #f7f7f7;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    background: #252525;
+    color: #c9ed65;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-label {
+    color: #888;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.profile-info h2 {
+    margin: 7px 0;
+    font-size: 22px;
+}
+
+.profile-info p {
+    margin: 0 0 7px;
+    color: #666;
+    font-size: 13px;
+}
+
+.profile-date {
+    color: #999;
+    font-size: 12px;
+}
+
+.profile-edit {
+    padding: 10px 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    color: #333;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* 활동 요약 */
+.activity-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0 45px;
+}
+
+.activity-box {
+    padding: 22px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+.activity-box span {
+    display: block;
+    color: #777;
+    font-size: 13px;
+}
+
+.activity-box strong {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 27px;
+}
+
+.activity-box small {
+    margin-left: 5px;
+    color: #888;
+}
+
+/* 마이페이지 섹션 */
+.mypage-section {
+    margin-top: 40px;
+}
+
+.mypage-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.mypage-section-heading h2 {
+    font-size: 20px;
+}
+
+.mypage-section-heading a {
+    color: #777;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* 게시글 목록 */
+.my-post-list {
+    border-top: 1px solid #ddd;
+}
+
+.my-post-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 5px;
+    border-bottom: 1px solid #eee;
+    color: #222;
+    text-decoration: none;
+}
+
+.my-post-item > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.my-post-category {
+    padding: 5px 8px;
+    background: #edf0e5;
+    color: #657b37;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.my-post-item strong {
+    font-size: 14px;
+}
+
+.my-post-date {
+    color: #999;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* 댓글 목록 */
+.my-comment-list {
+    border-top: 1px solid #ddd;
+}
+
+.my-comment-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 20px 5px;
+    border-bottom: 1px solid #eee;
+}
+
+.my-comment-item p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.my-comment-item span {
+    color: #777;
+    font-size: 12px;
+}
+
+.my-comment-item small {
+    color: #aaa;
+    font-size: 11px;
+}
+
+/* 계정 설정 */
+.account-settings {
+    padding: 25px;
+    background: #f8f8f8;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 0;
+    border-top: 1px solid #e5e5e5;
+}
+
+.setting-item strong {
+    font-size: 14px;
+}
+
+.setting-item p {
+    margin: 6px 0 0;
+    color: #888;
+    font-size: 12px;
+}
+
+.setting-item button {
+    padding: 8px 16px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.setting-item .withdraw-button {
+    color: #d34c4c;
+    border-color: #e3baba;
+}
+
+/* 모바일 대응 */
+@media (max-width: 600px) {
+    .profile-card {
+        flex-wrap: wrap;
+    }
+
+    .profile-edit {
+        margin-left: auto;
+    }
+
+    .activity-summary {
+        gap: 8px;
+    }
+
+    .activity-box {
+        padding: 15px 10px;
+    }
+
+    .my-post-item,
+    .my-post-item > div {
+        align-items: flex-start;
+    }
+
+    .my-post-item > div {
+        flex-direction: column;
+        gap: 7px;
+    }
+}
+
+
+/* 관리자 페이지 */
+.admin-page {
+    max-width: 1200px;
+    padding-top: 55px;
+    padding-bottom: 80px;
+}
+
+.admin-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.admin-heading > div > span {
+    color: #777;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.admin-heading h1 {
+    margin: 10px 0;
+    font-size: 32px;
+}
+
+.admin-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+.admin-status,
+.admin-label {
+    padding: 7px 11px;
+    background: #252525;
+    color: #c9ed65;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* 통계 카드 */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.admin-stat-card {
+    padding: 22px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+.admin-stat-card span {
+    display: block;
+    color: #777;
+    font-size: 13px;
+}
+
+.admin-stat-card strong {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 28px;
+}
+
+.admin-stat-card small {
+    margin-left: 5px;
+    color: #888;
+}
+
+/* 관리 섹션 */
+.admin-section {
+    margin-top: 40px;
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.admin-section-heading h2 {
+    margin-bottom: 7px;
+    font-size: 20px;
+}
+
+.admin-section-heading p {
+    color: #888;
+    font-size: 13px;
+}
+
+.admin-section-heading > span {
+    color: #777;
+    font-size: 13px;
+}
+
+/* 테이블 */
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-table th {
+    padding: 15px;
+    background: #f6f6f6;
+    color: #555;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.admin-table td {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    color: #555;
+    font-size: 12px;
+}
+
+.admin-table button {
+    padding: 6px 12px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    color: #555;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* 권한 표시 */
+.role-admin {
+    color: #718d32;
+    font-weight: 700;
+}
+
+.role-user {
+    color: #777;
+}
+
+/* 신고 상태 */
+.report-count {
+    color: #d65b5b !important;
+    font-weight: 700;
+}
+
+.report-pending {
+    color: #d65b5b;
+    font-weight: 700;
+}
+
+.report-complete {
+    color: #718d32;
+    font-weight: 700;
+}
+
+/* 모바일 대응 */
+@media (max-width: 700px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-heading {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .admin-status {
+        white-space: nowrap;
+    }
+}

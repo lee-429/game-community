@@ -1,0 +1,55 @@
+name: game-community
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: game_community
+      MYSQL_USER: community
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Run start.py first}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run start.py first}
+    volumes:
+      - community_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -e "SELECT 1" > /dev/null']
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 25s
+
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: "jdbc:mysql://db:3306/game_community?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8"
+      DB_USER: community
+      DB_PASSWORD: ${DB_PASSWORD:?Run start.py first}
+      JWT_SECRET: ${JWT_SECRET:?Run start.py first}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/games"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/games"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  community_data:

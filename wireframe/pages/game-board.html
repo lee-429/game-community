@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임별 게시판 - 길드로그</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <h1 class="logo">GUILDLOG</h1>
+
+        <nav class="nav">
+            <a href="main.html">홈</a>
+            <a href="board.html">게임 게시판</a>
+            <a href="#">인기글</a>
+        </nav>
+
+        <div class="auth">
+            <a href="login.html">로그인</a>
+            <a href="register.html">회원가입</a>
+        </div>
+    </div>
+</header>
+
+<main class="container game-board-page">
+
+    <!-- 경로 -->
+    <div class="breadcrumb">
+        <a href="main.html">홈</a>
+        <span> / </span>
+        <a href="board.html">게임 게시판</a>
+        <span> / </span>
+        <span>리그 오브 레전드</span>
+    </div>
+
+    <!-- 게임 정보 -->
+    <section class="game-info">
+        <div class="game-info-mark">LoL</div>
+
+        <div class="game-info-text">
+            <span class="section-label">GAME COMMUNITY</span>
+            <h2>리그 오브 레전드</h2>
+            <p>리그 오브 레전드에 관한 공략, 정보, 자유로운 이야기를 나눠보세요.</p>
+        </div>
+    </section>
+
+    <!-- 게시판 제목 및 글쓰기 -->
+    <section class="game-post-section">
+
+        <div class="game-post-heading">
+            <div>
+                <h2>게시글 목록</h2>
+                <p>게임과 관련된 다양한 게시글을 확인할 수 있습니다.</p>
+            </div>
+
+            <a href="post-write.html" class="button primary">
+                글쓰기
+            </a>
+        </div>
+
+        <!-- 카테고리 및 검색 -->
+        <div class="board-toolbar">
+
+            <div class="category-tabs">
+                <a href="#" class="active">전체</a>
+                <a href="#">자유</a>
+                <a href="#">공략</a>
+                <a href="#">정보</a>
+            </div>
+
+            <div class="board-search">
+                <input type="text" placeholder="게시글 제목 또는 내용 검색">
+                <button type="button">검색</button>
+            </div>
+
+        </div>
+
+        <!-- 게시글 개수 -->
+        <div class="post-count">
+            전체 게시글 <strong>128</strong>개
+        </div>
+
+        <!-- 게시글 목록 -->
+        <div class="post-list">
+
+            <a href="post-detail.html" class="post-row">
+                <div class="post-main">
+                    <div class="meta">
+                        <span class="category-tag">공략</span>
+                        <span>리그 오브 레전드</span>
+                    </div>
+
+                    <h3>초보자를 위한 라인별 기본 운영 가이드</h3>
+
+                    <div class="byline">
+                        게임마스터 <span>·</span> 2026.11.20
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <span>조회 125</span>
+                    <span>좋아요 32</span>
+                </div>
+            </a>
+
+            <a href="post-detail.html" class="post-row">
+                <div class="post-main">
+                    <div class="meta">
+                        <span class="category-tag">자유</span>
+                        <span>리그 오브 레전드</span>
+                    </div>
+
+                    <h3>요즘 랭크 게임 분위기 어떤가요?</h3>
+
+                    <div class="byline">
+                        소환사 <span>·</span> 2026.11.19
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <span>조회 87</span>
+                    <span>좋아요 14</span>
+                </div>
+            </a>
+
+            <a href="post-detail.html" class="post-row">
+                <div class="post-main">
+                    <div class="meta">
+                        <span class="category-tag">정보</span>
+                        <span>리그 오브 레전드</span>
+                    </div>
+
+                    <h3>이번 패치 주요 변경 사항 정리</h3>
+
+                    <div class="byline">
+                        패치노트 <span>·</span> 2026.11.18
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <span>조회 210</span>
+                    <span>좋아요 45</span>
+                </div>
+            </a>
+
+            <a href="post-detail.html" class="post-row">
+                <div class="post-main">
+                    <div class="meta">
+                        <span class="category-tag">공략</span>
+                        <span>리그 오브 레전드</span>
+                    </div>
+
+                    <h3>초보자에게 추천하는 챔피언 목록</h3>
+
+                    <div class="byline">
+                        챔피언연구소 <span>·</span> 2026.11.17
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <span>조회 156</span>
+                    <span>좋아요 27</span>
+                </div>
+            </a>
+
+            <a href="post-detail.html" class="post-row">
+                <div class="post-main">
+                    <div class="meta">
+                        <span class="category-tag">자유</span>
+                        <span>리그 오브 레전드</span>
+                    </div>
+
+                    <h3>다들 주로 어떤 포지션 플레이하시나요?</h3>
+
+                    <div class="byline">
+                        소환사협곡 <span>·</span> 2026.11.16
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <span>조회 98</span>
+                    <span>좋아요 19</span>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- 페이지네이션 -->
+        <div class="pagination">
+            <button type="button">이전</button>
+            <button type="button" class="active">1</button>
+            <button type="button">2</button>
+            <button type="button">3</button>
+            <button type="button">4</button>
+            <button type="button">5</button>
+            <button type="button">다음</button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 GUILDLOG. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

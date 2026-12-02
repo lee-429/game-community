@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지 - 길드로그</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="../index.html" class="logo">GUILDLOG</a>
+
+            <nav class="nav">
+                <a href="main.html">홈</a>
+                <a href="board.html">게임 게시판</a>
+                <a href="popular.html">인기글</a>
+            </nav>
+
+            <div class="auth">
+                <a href="mypage.html">마이페이지</a>
+                <a href="login.html">로그아웃</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mypage">
+
+        <div class="mypage-heading">
+            <span>MY ACCOUNT</span>
+            <h1>마이페이지</h1>
+            <p>회원 정보와 내가 작성한 활동 내역을 확인할 수 있습니다.</p>
+        </div>
+
+        <!-- 프로필 -->
+        <section class="profile-card">
+            <div class="profile-avatar">G</div>
+
+            <div class="profile-info">
+                <span class="profile-label">GUILDLOG MEMBER</span>
+                <h2>게임마스터</h2>
+                <p>game123@example.com</p>
+                <span class="profile-date">가입일 : 2026.09.01</span>
+            </div>
+
+            <a href="#account-settings" class="profile-edit">
+                회원 정보 수정
+            </a>
+        </section>
+
+        <!-- 활동 요약 -->
+        <section class="activity-summary">
+            <div class="activity-box">
+                <span>작성한 게시글</span>
+                <strong>12</strong>
+                <small>개</small>
+            </div>
+
+            <div class="activity-box">
+                <span>작성한 댓글</span>
+                <strong>35</strong>
+                <small>개</small>
+            </div>
+
+            <div class="activity-box">
+                <span>받은 좋아요</span>
+                <strong>48</strong>
+                <small>개</small>
+            </div>
+        </section>
+
+        <!-- 작성한 게시글 -->
+        <section class="mypage-section">
+            <div class="mypage-section-heading">
+                <h2>내가 작성한 게시글</h2>
+                <a href="board.html">전체 게시글 보기 ↗</a>
+            </div>
+
+            <div class="my-post-list">
+
+                <a href="post-detail.html" class="my-post-item">
+                    <div>
+                        <span class="my-post-category">자유</span>
+                        <strong>이번 시즌 랭크 게임 어떻게 생각하시나요?</strong>
+                    </div>
+                    <span class="my-post-date">2026.11.21</span>
+                </a>
+
+                <a href="post-detail.html" class="my-post-item">
+                    <div>
+                        <span class="my-post-category">공략</span>
+                        <strong>초보자를 위한 정글 동선 정리</strong>
+                    </div>
+                    <span class="my-post-date">2026.11.18</span>
+                </a>
+
+                <a href="post-detail.html" class="my-post-item">
+                    <div>
+                        <span class="my-post-category">정보</span>
+                        <strong>이번 업데이트 주요 변경 사항</strong>
+                    </div>
+                    <span class="my-post-date">2026.11.15</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- 작성한 댓글 -->
+        <section class="mypage-section">
+            <div class="mypage-section-heading">
+                <h2>내가 작성한 댓글</h2>
+                <a href="comment-like.html">전체 댓글 보기 ↗</a>
+            </div>
+
+            <div class="my-comment-list">
+
+                <div class="my-comment-item">
+                    <p>이번 시즌은 밸런스 패치가 정말 중요할 것 같네요.</p>
+                    <span>이번 시즌 랭크 게임 어떻게 생각하시나요?</span>
+                    <small>2026.11.21</small>
+                </div>
+
+                <div class="my-comment-item">
+                    <p>좋은 공략 감사합니다. 많은 도움이 됐습니다.</p>
+                    <span>초보자를 위한 정글 동선 정리</span>
+                    <small>2026.11.18</small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 계정 설정 -->
+        <section class="mypage-section account-settings" id="account-settings">
+            <div class="mypage-section-heading">
+                <h2>계정 설정</h2>
+            </div>
+
+            <div class="setting-item">
+                <div>
+                    <strong>회원 정보 수정</strong>
+                    <p>닉네임 등 회원 정보를 변경합니다.</p>
+                </div>
+                <button type="button">수정</button>
+            </div>
+
+            <div class="setting-item">
+                <div>
+                    <strong>비밀번호 변경</strong>
+                    <p>계정 보안을 위해 비밀번호를 변경합니다.</p>
+                </div>
+                <button type="button">변경</button>
+            </div>
+
+            <div class="setting-item">
+                <div>
+                    <strong>회원 탈퇴</strong>
+                    <p>길드로그 계정을 탈퇴합니다.</p>
+                </div>
+                <button type="button" class="withdraw-button">탈퇴</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <p>© 2026 GUILDLOG. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

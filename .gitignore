@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+backend/.gradle/
+backend/build/
+backend/target/
+frontend/node_modules/
+frontend/dist/
+.idea/
+.vscode/
+*.iml
+__pycache__/
+.DS_Store

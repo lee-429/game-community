@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 페이지 - 길드로그</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="../index.html" class="logo">GUILDLOG</a>
+
+            <nav class="nav">
+                <a href="main.html">홈</a>
+                <a href="board.html">게임 게시판</a>
+                <a href="popular.html">인기글</a>
+            </nav>
+
+            <div class="auth">
+                <span class="admin-label">ADMIN</span>
+                <a href="mypage.html">마이페이지</a>
+                <a href="login.html">로그아웃</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container admin-page">
+
+        <!-- 페이지 제목 -->
+        <div class="admin-heading">
+            <div>
+                <span>ADMINISTRATION</span>
+                <h1>관리자 페이지</h1>
+                <p>길드로그의 회원 및 커뮤니티 운영을 관리합니다.</p>
+            </div>
+            <span class="admin-status">관리자 계정</span>
+        </div>
+
+        <!-- 통계 -->
+        <section class="admin-stats">
+
+            <div class="admin-stat-card">
+                <span>전체 회원</span>
+                <strong>1,248</strong>
+                <small>명</small>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>전체 게시글</span>
+                <strong>3,582</strong>
+                <small>개</small>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>전체 댓글</span>
+                <strong>8,421</strong>
+                <small>개</small>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>신고 접수</span>
+                <strong>7</strong>
+                <small>건</small>
+            </div>
+
+        </section>
+
+        <!-- 회원 관리 -->
+        <section class="admin-section">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>회원 관리</h2>
+                    <p>가입 회원 정보와 계정 권한을 관리합니다.</p>
+                </div>
+                <span>총 1,248명</span>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>회원 번호</th>
+                            <th>이메일</th>
+                            <th>닉네임</th>
+                            <th>권한</th>
+                            <th>가입일</th>
+                            <th>관리</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>001</td>
+                            <td>game123@example.com</td>
+                            <td>게임마스터</td>
+                            <td><span class="role-admin">ADMIN</span></td>
+                            <td>2026.09.01</td>
+                            <td><button type="button">관리</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>002</td>
+                            <td>user01@example.com</td>
+                            <td>롤유저123</td>
+                            <td><span class="role-user">USER</span></td>
+                            <td>2026.09.05</td>
+                            <td><button type="button">관리</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>003</td>
+                            <td>user02@example.com</td>
+                            <td>게임마니아</td>
+                            <td><span class="role-user">USER</span></td>
+                            <td>2026.09.10</td>
+                            <td><button type="button">관리</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>004</td>
+                            <td>user03@example.com</td>
+                            <td>협곡탐험가</td>
+                            <td><span class="role-user">USER</span></td>
+                            <td>2026.09.15</td>
+                            <td><button type="button">관리</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- 게시글 관리 -->
+        <section class="admin-section">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>게시글 관리</h2>
+                    <p>등록된 게시글을 확인하고 관리합니다.</p>
+                </div>
+                <span>전체 게시글</span>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>번호</th>
+                            <th>게시판</th>
+                            <th>게시글 제목</th>
+                            <th>작성자</th>
+                            <th>작성일</th>
+                            <th>관리</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>리그 오브 레전드</td>
+                            <td>이번 시즌 랭크 게임 어떻게 생각하시나요?</td>
+                            <td>게임마스터</td>
+                            <td>2026.11.21</td>
+                            <td><button type="button">삭제</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>102</td>
+                            <td>발로란트</td>
+                            <td>신규 업데이트 정보 정리</td>
+                            <td>롤유저123</td>
+                            <td>2026.11.20</td>
+                            <td><button type="button">삭제</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>103</td>
+                            <td>메이플스토리</td>
+                            <td>초보자를 위한 육성 가이드</td>
+                            <td>게임마니아</td>
+                            <td>2026.11.19</td>
+                            <td><button type="button">삭제</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- 댓글 관리 -->
+        <section class="admin-section">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>댓글 관리</h2>
+                    <p>등록된 댓글을 확인하고 부적절한 댓글을 관리합니다.</p>
+                </div>
+                <span>전체 댓글</span>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>번호</th>
+                            <th>댓글 내용</th>
+                            <th>작성자</th>
+                            <th>작성일</th>
+                            <th>관리</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>201</td>
+                            <td>이번 시즌은 밸런스 패치가 중요할 것 같네요.</td>
+                            <td>롤유저123</td>
+                            <td>2026.11.21</td>
+                            <td><button type="button">삭제</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>202</td>
+                            <td>좋은 정보 감사합니다!</td>
+                            <td>게임마니아</td>
+                            <td>2026.11.20</td>
+                            <td><button type="button">삭제</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- 신고 관리 -->
+        <section class="admin-section">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>신고 관리</h2>
+                    <p>사용자가 신고한 게시글과 처리 상태를 확인합니다.</p>
+                </div>
+                <span class="report-count">미처리 신고 7건</span>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>신고 번호</th>
+                            <th>신고 대상</th>
+                            <th>신고 사유</th>
+                            <th>신고일</th>
+                            <th>처리 상태</th>
+                            <th>관리</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>301</td>
+                            <td>게시글 #101</td>
+                            <td>부적절한 내용</td>
+                            <td>2026.11.21</td>
+                            <td><span class="report-pending">미처리</span></td>
+                            <td><button type="button">확인</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>302</td>
+                            <td>댓글 #202</td>
+                            <td>욕설 및 비방</td>
+                            <td>2026.11.20</td>
+                            <td><span class="report-complete">처리 완료</span></td>
+                            <td><button type="button">확인</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <p>© 2026 GUILDLOG. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

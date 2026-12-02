@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시글 작성 및 수정 - 길드로그</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <h1 class="logo">GUILDLOG</h1>
+
+        <nav class="nav">
+            <a href="main.html">홈</a>
+            <a href="board.html">게임 게시판</a>
+            <a href="#">인기글</a>
+        </nav>
+
+        <div class="auth">
+            <a href="login.html">로그인</a>
+            <a href="register.html">회원가입</a>
+        </div>
+    </div>
+</header>
+
+<main class="container post-write-page">
+
+    <div class="breadcrumb">
+        <a href="main.html">홈</a>
+        <span> / </span>
+        <a href="board.html">게임 게시판</a>
+        <span> / </span>
+        <a href="game-board.html">리그 오브 레전드</a>
+        <span> / </span>
+        <span>게시글 작성</span>
+    </div>
+
+    <section class="write-section">
+
+        <div class="write-heading">
+            <h2>게시글 작성</h2>
+            <p>게임에 관한 다양한 이야기를 공유해 보세요.</p>
+        </div>
+
+        <form class="post-form">
+
+            <!-- 게임 선택 -->
+            <div class="write-group">
+                <label for="game">게임 게시판</label>
+                <select id="game">
+                    <option>리그 오브 레전드</option>
+                    <option>발로란트</option>
+                    <option>메이플스토리</option>
+                </select>
+            </div>
+
+            <!-- 카테고리 -->
+            <div class="write-group">
+                <label for="category">카테고리</label>
+                <select id="category">
+                    <option>자유</option>
+                    <option>공략</option>
+                    <option>정보</option>
+                </select>
+            </div>
+
+            <!-- 제목 -->
+            <div class="write-group">
+                <label for="title">제목</label>
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="게시글 제목을 입력하세요."
+                >
+            </div>
+
+            <!-- 본문 -->
+            <div class="write-group">
+                <label for="content">내용</label>
+
+                <div class="editor-toolbar">
+                    <button type="button">B</button>
+                    <button type="button">I</button>
+                    <button type="button">U</button>
+                    <button type="button">≡</button>
+                    <button type="button">이미지</button>
+                </div>
+
+                <textarea
+                    id="content"
+                    placeholder="게시글 내용을 입력하세요."
+                ></textarea>
+            </div>
+
+            <!-- 이미지 업로드 -->
+            <div class="write-group">
+                <label>이미지 첨부</label>
+
+                <div class="image-upload">
+                    <span class="upload-icon">＋</span>
+                    <strong>이미지를 첨부하세요.</strong>
+                    <p>게시글에 사용할 이미지를 업로드할 수 있습니다.</p>
+                </div>
+            </div>
+
+            <!-- 버튼 -->
+            <div class="write-actions">
+                <a href="game-board.html" class="button secondary">
+                    취소
+                </a>
+
+                <button type="button" class="button primary">
+                    게시글 등록
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 GUILDLOG. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

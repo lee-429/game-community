@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>댓글 및 좋아요 - 길드로그</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="../index.html" class="logo">GUILDLOG</a>
+
+            <nav class="nav">
+                <a href="main.html">홈</a>
+                <a href="board.html">게임 게시판</a>
+                <a href="popular.html">인기글</a>
+            </nav>
+
+            <div class="auth">
+                <a href="login.html">로그인</a>
+                <a href="register.html">회원가입</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container comment-page">
+
+        <div class="page-heading">
+            <span>COMMUNITY</span>
+            <h1>댓글 및 좋아요</h1>
+            <p>게시글에 좋아요를 누르고 다른 사용자들과 의견을 나눠보세요.</p>
+        </div>
+
+        <!-- 게시글 요약 -->
+        <section class="comment-post">
+            <div class="comment-post-meta">
+                <span class="category-tag">자유</span>
+                <span>리그 오브 레전드</span>
+            </div>
+
+            <h2>이번 시즌 랭크 게임 어떻게 생각하시나요?</h2>
+
+            <div class="comment-post-info">
+                <span>작성자 : 게임마스터</span>
+                <span>2026.11.21</span>
+            </div>
+        </section>
+
+        <!-- 좋아요 -->
+        <section class="like-section">
+            <div>
+                <strong>이 게시글이 마음에 드셨나요?</strong>
+                <p>좋아요를 눌러 게시글을 추천해 보세요.</p>
+            </div>
+
+            <button class="like-button">
+                ♡ 좋아요 <span>24</span>
+            </button>
+        </section>
+
+        <!-- 댓글 -->
+        <section class="comment-section">
+
+            <div class="comment-heading">
+                <h2>댓글</h2>
+                <span>3개</span>
+            </div>
+
+            <!-- 댓글 작성 -->
+            <div class="comment-write">
+                <textarea placeholder="댓글을 입력해 주세요."></textarea>
+                <button type="button">댓글 등록</button>
+            </div>
+
+            <!-- 댓글 목록 -->
+            <div class="comment-list">
+
+                <article class="comment-item">
+                    <div class="comment-info">
+                        <strong>롤유저123</strong>
+                        <span>2026.11.21 14:30</span>
+                    </div>
+
+                    <p>이번 시즌은 밸런스 패치가 정말 중요할 것 같네요.</p>
+
+                    <div class="comment-actions">
+                        <button type="button">수정</button>
+                        <button type="button">삭제</button>
+                    </div>
+                </article>
+
+                <article class="comment-item">
+                    <div class="comment-info">
+                        <strong>게임마니아</strong>
+                        <span>2026.11.21 15:10</span>
+                    </div>
+
+                    <p>저도 동의합니다. 특히 랭크 시스템 개선이 필요하다고 생각합니다.</p>
+
+                    <div class="comment-actions">
+                        <button type="button">수정</button>
+                        <button type="button">삭제</button>
+                    </div>
+                </article>
+
+                <article class="comment-item">
+                    <div class="comment-info">
+                        <strong>협곡탐험가</strong>
+                        <span>2026.11.21 15:45</span>
+                    </div>
+
+                    <p>다음 패치 내용이 기대되네요!</p>
+
+                    <div class="comment-actions">
+                        <button type="button">수정</button>
+                        <button type="button">삭제</button>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <div class="comment-back">
+            <a href="post-detail.html">← 게시글로 돌아가기</a>
+        </div>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <p>© 2026 GUILDLOG. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

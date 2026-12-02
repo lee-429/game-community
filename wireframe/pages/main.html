@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>길드로그 - 메인 페이지 화면설계</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- 상단 네비게이션 -->
+    <header class="header">
+        <div class="logo">G 길드로그</div>
+
+        <nav class="nav">
+            <a class="active" href="main.html">홈</a>
+            <a href="board.html">게임 게시판</a>
+            <a href="board.html">인기글</a>
+        </nav>
+
+        <div class="auth">
+            <a href="login.html">로그인</a>
+            <a href="login.html" class="signup">회원가입</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- 메인 배너 -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="label">주간 랭킹</span>
+                <h1>이번 주<br>인기 게시글</h1>
+                <p>최근 7일 동안 조회와 좋아요가 모인 글</p>
+                <div class="button">인기글 보기 ↗</div>
+            </div>
+
+            <div class="hero-image">
+                트로피 이미지 영역
+            </div>
+        </section>
+
+        <!-- 게임 게시판 -->
+        <section class="section">
+            <div class="section-header">
+                <h2>게임 게시판</h2>
+                <span>전체 보기 ↗</span>
+            </div>
+
+            <div class="game-list">
+                <div class="placeholder">게임 목록 1</div>
+                <div class="placeholder">게임 목록 2</div>
+                <div class="placeholder">게임 목록 3</div>
+            </div>
+        </section>
+
+        <!-- 인기글 순위 -->
+        <section class="section">
+            <div class="section-header">
+                <h2>인기글 순위</h2>
+            </div>
+
+            <div class="post-list">
+                <div class="post-item">1위. 인기 게시글</div>
+                <div class="post-item">2위. 인기 게시글</div>
+                <div class="post-item">3위. 인기 게시글</div>
+                <div class="post-item">4위. 인기 게시글</div>
+                <div class="post-item">5위. 인기 게시글</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer class="footer">
+        <strong>G 길드로그</strong>
+        <span>게임 커뮤니티</span>
+    </footer>
+
+</body>
+</html>

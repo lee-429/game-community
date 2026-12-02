@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 - 길드로그</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <h1 class="logo">GUILDLOG</h1>
+
+        <nav class="nav">
+            <a href="main.html">홈</a>
+            <a href="board.html">게임 게시판</a>
+            <a href="#">인기글</a>
+        </nav>
+
+        <div class="auth">
+            <a href="login.html">로그인</a>
+            <a href="register.html">회원가입</a>
+        </div>
+    </div>
+</header>
+
+<main class="auth-page">
+
+    <section class="form-card">
+        <h2>회원가입</h2>
+        <p class="form-description">
+            길드로그의 회원이 되어 다양한 게임 이야기를 나눠보세요.
+        </p>
+
+        <form class="form">
+
+            <div class="form-group">
+                <label for="email">이메일</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="이메일을 입력하세요."
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="nickname">닉네임</label>
+                <input
+                    type="text"
+                    id="nickname"
+                    placeholder="닉네임을 입력하세요."
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">비밀번호</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="비밀번호를 입력하세요."
+                >
+                <small>8자 이상, UTF-8 기준 최대 72바이트</small>
+            </div>
+
+            <button type="button" class="button primary">
+                회원가입
+            </button>
+
+        </form>
+
+        <div class="form-footer">
+            <p>이미 계정이 있으신가요?</p>
+            <a href="login.html" class="text-link">
+                기존 계정으로 로그인
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 GUILDLOG. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
